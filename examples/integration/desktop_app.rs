@@ -8,7 +8,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("CS2 Demo Core - Test Demo");
     println!("=========================");
 
-    let demo_path = "examples/data/test.dem";
+    let demo_path = "examples/data/sample.dem";
 
     // Check if demo file exists
     if !Path::new(demo_path).exists() {
