@@ -78,3 +78,4 @@ mod tests {
         assert_eq!(midpoint.z, 5.0);
     }
 }
+

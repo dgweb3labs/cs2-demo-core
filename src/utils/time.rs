@@ -47,3 +47,4 @@ mod tests {
         assert_eq!(format_duration_hh_mm_ss(3665.0), "01:01:05");
     }
 }
+
