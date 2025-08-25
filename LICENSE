@@ -1,6 +1,6 @@
-MIT License
+MIT License with Anti-Cheat Clause
 
-Copyright (c) 2024 DG Web3 Labs
+Copyright (c) 2025 DG Services
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -8,6 +8,36 @@ in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
+
+PERMITTED USES:
+- Analysis of game demos for legitimate purposes
+- Development of anti-cheat systems and tools
+- Creation of statistics and performance analytics
+- Educational and research purposes
+- Integration with gaming platforms and services
+- Development of highlight generation tools
+- Analysis of gameplay patterns for improvement
+- Integration with Valve/Steam services and APIs
+- Development of tools that comply with Steam Subscriber Agreement
+- Support for VAC (Valve Anti-Cheat) and similar systems
+
+PROHIBITED USES:
+- Development of cheats, hacks, or software that violates game terms of service
+- Creation of anti-detection tools or software designed to evade anti-cheat systems
+- Any use that promotes unfair gameplay or competitive advantage
+- Reverse engineering for malicious purposes
+- Development of tools intended to harm the gaming community
+- Violation of Steam Subscriber Agreement or Valve's terms of service
+- Interference with VAC or other anti-cheat systems
+- Collection or processing of private Steam user data without consent
+- Development of tools that bypass Steam's security measures
+
+VALVE/STEAM COMPLIANCE:
+- This software is designed to be compatible with Valve's policies
+- Users must comply with Steam Subscriber Agreement
+- No interference with VAC or Steam's anti-cheat systems
+- Respect for Valve's intellectual property and terms of service
+- Intended for legitimate gaming and anti-cheat purposes only
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
@@ -19,3 +49,4 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
