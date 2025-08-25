@@ -103,3 +103,4 @@ mod tests {
         assert!(demo_core.parser().options.extract_positions);
     }
 }
+

@@ -10,6 +10,9 @@ use cs2_demo_core::{CS2DemoCore, DemoEvents};
 use std::path::Path;
 use std::collections::HashMap;
 
+// Import the events module for proper type references
+use cs2_demo_core::events::{DemoMetadata, MatchStats};
+
 // 1. Web API Integration (NestJS/Node.js equivalent)
 pub struct DemoAnalysisAPI {
     core: CS2DemoCore,
@@ -46,18 +49,22 @@ impl DemoAnalysisAPI {
         for clutch in &events.clutches {
             highlights.push(Highlight {
                 event_type: "clutch".to_string(),
-                timestamp: clutch.timestamp,
-                description: format!("{} vs {} players", clutch.player, clutch.opponents),
+                timestamp: clutch.start_tick as f32,
+                description: format!("{} vs {} enemies", clutch.player, clutch.enemies),
                 importance: 9,
             });
         }
         
         // Find ace rounds (5 kills in one round)
         for round in &events.rounds {
-            if round.kills.len() >= 5 {
+            let round_kills = events.kills.iter()
+                .filter(|kill| kill.round == round.number)
+                .count();
+            
+            if round_kills >= 5 {
                 highlights.push(Highlight {
                     event_type: "ace".to_string(),
-                    timestamp: round.start_time,
+                    timestamp: round.start_tick as f32,
                     description: "Ace round!".to_string(),
                     importance: 10,
                 });
@@ -73,7 +80,7 @@ impl DemoAnalysisAPI {
         // Check for unrealistic headshot percentages
         for (steam_id, player) in &events.players {
             if player.kills > 10 {
-                let hs_percentage = (player.headshots as f32 / player.kills as f32) * 100.0;
+                let hs_percentage = player.headshot_percentage;
                 if hs_percentage > 80.0 {
                     suspicious.push(SuspiciousActivity {
                         player: player.name.clone(),
@@ -208,7 +215,7 @@ impl AntiCheatAnalyzer {
         let events = self.core.parse_file(demo_path).await.map_err(|e| format!("{:?}", e))?;
         
         let mut detections = Vec::new();
-        let mut overall_risk = 0.0;
+        let mut overall_risk: f32 = 0.0;
         
         for rule in &self.detection_rules {
             let risk_score = self.evaluate_rule(rule, &events);
@@ -222,26 +229,27 @@ impl AntiCheatAnalyzer {
             }
         }
         
+        let suspicious_count = detections.len();
         Ok(CheatAnalysis {
             demo_path: demo_path.to_string(),
             overall_risk,
             detections,
             total_players: events.players.len(),
-            suspicious_players: detections.len(),
+            suspicious_players: suspicious_count,
         })
     }
 
     fn evaluate_rule(&self, rule: &DetectionRule, events: &DemoEvents) -> f32 {
         match rule.name.as_str() {
             "high_headshot_percentage" => {
-                let mut max_hs_rate = 0.0;
-                for (_, player) in &events.players {
-                    if player.kills > 5 {
-                        let hs_rate = player.headshots as f32 / player.kills as f32;
-                        max_hs_rate = max_hs_rate.max(hs_rate);
-                    }
-                }
-                max_hs_rate
+                        let mut max_hs_rate: f32 = 0.0;
+        for (_, player) in &events.players {
+            if player.kills > 5 {
+                let hs_rate = player.headshot_percentage / 100.0;
+                max_hs_rate = max_hs_rate.max(hs_rate);
+            }
+        }
+        max_hs_rate
             }
             "impossible_angles" => {
                 // Placeholder for angle analysis
@@ -256,8 +264,8 @@ impl AntiCheatAnalyzer {
 #[derive(Debug, Clone)]
 pub struct DemoAnalysisResult {
     pub success: bool,
-    pub metadata: crate::events::DemoMetadata,
-    pub stats: crate::events::MatchStats,
+    pub metadata: DemoMetadata,
+    pub stats: MatchStats,
     pub highlights: Vec<Highlight>,
     pub suspicious_activity: Vec<SuspiciousActivity>,
 }

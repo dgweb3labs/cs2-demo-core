@@ -24,3 +24,4 @@ fn bench_demo_parsing(c: &mut Criterion) {
 
 criterion_group!(benches, bench_demo_parsing);
 criterion_main!(benches);
+
