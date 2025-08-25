@@ -458,3 +458,4 @@ The library is designed to be backward compatible within major versions. Breakin
 - **Platform**: All platforms supported by Rust
 
 For more examples and advanced usage patterns, see the [Usage Guide](USAGE.md) and the `examples/` directory in the repository.
+

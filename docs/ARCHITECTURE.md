@@ -189,3 +189,4 @@ cargo run --example simple_usage
 ---
 
 **Built and maintained by [DG Web3 Labs](https://github.com/dgweb3labs)**
+

@@ -420,3 +420,4 @@ Contributors will be recognized in:
 - The project's contributors list
 
 Thank you for contributing to CS2 Demo Core! 🎯
+

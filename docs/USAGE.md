@@ -608,3 +608,4 @@ async fn save_demo_to_database(pool: &PgPool, path: &str) -> Result<(), Box<dyn 
 ```
 
 This usage guide provides comprehensive examples for integrating the CS2 Demo Core library into your applications. For more examples, see the `examples/` directory in the repository.
+
