@@ -112,3 +112,4 @@ None in this release - this is the initial version.
 - Built for the CS2 community
 - Inspired by the need for high-performance demo analysis
 - Part of the Highlight Hub ecosystem
+
