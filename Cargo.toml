@@ -9,7 +9,7 @@ homepage = "https://github.com/dgweb3labs/cs2-demo-core"
 documentation = "https://docs.rs/cs2-demo-core"
 keywords = ["cs2", "demo", "parser", "gaming", "highlights", "events"]
 categories = ["multimedia", "parsing"]
-authors = ["DG Web3 Labs <contact@dgservices.com>"]
+authors = ["DG Services <contact@dgservices.com>"]
 
 [dependencies]
 # Core parsing
