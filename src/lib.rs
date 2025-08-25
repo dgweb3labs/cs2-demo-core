@@ -323,6 +323,8 @@ impl CS2DemoCore {
     pub fn parser(&self) -> &CS2Parser {
         &self.parser
     }
+
+
 }
 
 impl Default for CS2DemoCore {

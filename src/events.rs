@@ -205,6 +205,44 @@ pub enum GameEvent {
     Round(Round),
 }
 
+/// Player analysis result containing all events related to a specific player
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PlayerAnalysis {
+    /// Player information
+    pub player: Player,
+    /// All kills involving this player (as killer or victim)
+    pub kills: Vec<Kill>,
+    /// All headshots involving this player (as shooter or target)
+    pub headshots: Vec<Headshot>,
+    /// All rounds in the match
+    pub rounds: Vec<Round>,
+    /// Demo metadata
+    pub demo_metadata: DemoMetadata,
+}
+
+/// Detailed statistics for a specific player
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PlayerStats {
+    /// Player nickname
+    pub nickname: String,
+    /// Total kills by this player
+    pub total_kills: usize,
+    /// Total deaths of this player
+    pub total_deaths: usize,
+    /// Total headshots by this player
+    pub total_headshots: usize,
+    /// Kill/Death ratio
+    pub kdr: f32,
+    /// Headshot percentage
+    pub headshot_percentage: f32,
+    /// Number of rounds played
+    pub rounds_played: usize,
+    /// Match duration in minutes
+    pub match_duration: f32,
+    /// Map name
+    pub map: String,
+}
+
 impl DemoEvents {
     /// Create a new empty DemoEvents
     pub fn new() -> Self {

@@ -92,15 +92,19 @@ impl CS2Parser {
         for message in messages {
             match message {
                 DemoMessage::Header(header) => {
+                    tracing::debug!("Processing Header message");
                     events.metadata = self.extract_metadata_from_header(header)?;
                 },
                 DemoMessage::GameEvent(game_event) => {
+                    tracing::debug!("Processing GameEvent message with {} data fields", game_event.data.len());
                     self.process_game_event(&mut event_extractor, &mut events, game_event)?;
                 },
                 DemoMessage::PlayerInfo(player_info) => {
+                    tracing::debug!("Processing PlayerInfo message");
                     self.process_player_info(&mut event_extractor, &mut events, player_info)?;
                 },
                 DemoMessage::RoundInfo(round_info) => {
+                    tracing::debug!("Processing RoundInfo message");
                     self.process_round_info(&mut event_extractor, &mut events, round_info)?;
                 },
                 DemoMessage::Unknown { field_id, data } => {
@@ -133,27 +137,60 @@ impl CS2Parser {
 
     /// Process a game event
     fn process_game_event(&self, _extractor: &mut EventExtractor, events: &mut DemoEvents, game_event: GameEvent) -> Result<()> {
-        // Extract kills from game events
-        if let Some(kill_data) = game_event.data.get("kill") {
-            if let Ok(kill) = self.parse_kill_event(kill_data, game_event.timestamp) {
+        tracing::debug!("Processing game event with event_type: {}, event_name: {}, data size: {} bytes", 
+            game_event.event_type, game_event.event_name, game_event.data.len());
+        
+        // Log the raw data for debugging
+        let raw_data_str = String::from_utf8_lossy(&game_event.data);
+        tracing::debug!("GameEvent raw data: {}", raw_data_str);
+        
+        // Process based on event type
+        match game_event.event_type {
+            1 => { // Kill event
+                tracing::debug!("Processing kill event (type 1)");
+                let kill = Kill {
+                    killer: "Unknown".to_string(), // TODO: Extract from protobuf
+                    victim: "Unknown".to_string(), // TODO: Extract from protobuf
+                    weapon: "Unknown".to_string(), // TODO: Extract from protobuf
+                    headshot: raw_data_str.contains("headshot") || raw_data_str.contains("hs"),
+                    round: 1, // TODO: Get actual round
+                    tick: 0, // TODO: Get actual tick
+                    killer_pos: None,
+                    victim_pos: None,
+                    distance: None,
+                };
                 events.kills.push(kill.clone());
                 
-                // Check for headshot
-                if let Some(headshot_data) = game_event.data.get("headshot") {
-                    if headshot_data == "true" {
-                        let headshot = Headshot {
-                            shooter: kill.killer.clone(),
-                            target: kill.victim.clone(),
-                            weapon: kill.weapon.clone(),
-                            round: 1, // TODO: Get actual round
-                            tick: game_event.timestamp as u32,
-                            shooter_pos: None,
-                            target_pos: None,
-                            distance: Some(0.0), // TODO: Calculate distance
-                        };
-                        events.headshots.push(headshot);
-                    }
+                if kill.headshot {
+                    let headshot = Headshot {
+                        shooter: kill.killer.clone(),
+                        target: kill.victim.clone(),
+                        weapon: kill.weapon.clone(),
+                        round: kill.round,
+                        tick: kill.tick,
+                        shooter_pos: kill.killer_pos.clone(),
+                        target_pos: kill.victim_pos.clone(),
+                        distance: kill.distance,
+                    };
+                    events.headshots.push(headshot);
                 }
+            },
+            2 => { // Headshot event
+                tracing::debug!("Processing headshot event (type 2)");
+                let headshot = Headshot {
+                    shooter: "Unknown".to_string(),
+                    target: "Unknown".to_string(),
+                    weapon: "Unknown".to_string(),
+                    round: 1,
+                    tick: 0,
+                    shooter_pos: None,
+                    target_pos: None,
+                    distance: None,
+                };
+                events.headshots.push(headshot);
+            },
+            _ => {
+                tracing::debug!("Unknown event_type in GameEvent: {}", game_event.event_type);
             }
         }
         
@@ -205,22 +242,7 @@ impl CS2Parser {
         Ok(())
     }
 
-    /// Parse a kill event from game event data
-    fn parse_kill_event(&self, _kill_data: &str, timestamp: f32) -> Result<Kill> {
-        // TODO: Implement real kill event parsing
-        // For now, return a placeholder
-        Ok(Kill {
-            killer: "Unknown".to_string(),
-            victim: "Unknown".to_string(),
-            weapon: "Unknown".to_string(),
-            headshot: false,
-            round: 1,
-            tick: timestamp as u32,
-            killer_pos: None,
-            victim_pos: None,
-            distance: Some(0.0),
-        })
-    }
+
 
     /// Calculate match statistics
     fn calculate_match_stats(&self, events: &DemoEvents) -> MatchStats {
